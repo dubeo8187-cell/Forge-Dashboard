@@ -1,0 +1,133 @@
+export interface SkillSourceEntry {
+  id: string;
+  name: string;
+  organization: string;
+  region: string;
+  category: 'Global Taxonomy API' | 'Indian Sector Standard' | 'Google API & AI' | 'Commercial / Labor Graph';
+  accessType: 'Free Open API' | 'Free Download / Open' | 'API Key (Free Tier)' | 'Enterprise / Paid';
+  url: string;
+  relevanceToForging: string;
+  sampleCodesOrEndpoints: string;
+  howToUseInApp: string;
+  priority: 'Recommended' | 'High' | 'Optional';
+}
+
+export const SKILL_SOURCES: SkillSourceEntry[] = [
+  {
+    id: 'src-gemini',
+    name: 'Google Gemini API',
+    organization: 'Google AI / DeepMind',
+    region: 'Global',
+    category: 'Google API & AI',
+    accessType: 'API Key (Free Tier)',
+    url: 'https://ai.google.dev/gemini-api/docs',
+    relevanceToForging: 'Extracts structured technical skills, soft skills, standards (IATF/CQI-9/IBR), machine acronyms (HMC/VTL), qualifications & experience from any unstructured JD pasted from Naukri, LinkedIn, or PDF.',
+    sampleCodesOrEndpoints: 'POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+    howToUseInApp: 'LIVE in this dashboard! Configure your Gemini API key in the Analyzer or Google API Settings tab to run live AI extraction & save directly to any company’s store.',
+    priority: 'Recommended',
+  },
+  {
+    id: 'src-cts',
+    name: 'Google Cloud Talent Solution (CTS)',
+    organization: 'Google Cloud',
+    region: 'Global',
+    category: 'Google API & AI',
+    accessType: 'Enterprise / Paid',
+    url: 'https://cloud.google.com/talent-solution/job-search/docs',
+    relevanceToForging: 'Provides an AI-driven occupation & skill ontology grounded in O*NET and global labor trends. Normalizes messy shop-floor titles (e.g., "hot forging press lead" → standard manufacturing category).',
+    sampleCodesOrEndpoints: 'jobs.googleapis.com/v4/projects/{project}/tenants/{tenant}/jobs:search',
+    howToUseInApp: 'All 7 company data stores in this app follow a CTS-aligned `googleCtsCategory` occupation field for seamless future migration.',
+    priority: 'High',
+  },
+  {
+    id: 'src-cse',
+    name: 'Google Custom Search JSON API',
+    organization: 'Google Developers',
+    region: 'Global',
+    category: 'Google API & AI',
+    accessType: 'API Key (Free Tier)',
+    url: 'https://developers.google.com/custom-search/v1/overview',
+    relevanceToForging: 'Runs automated `site:naukri.com`, `site:linkedin.com/jobs`, `site:in.indeed.com`, `site:glassdoor.co.in`, and `site:foundit.in` checks for each of the 7 companies (including legacy names!).',
+    sampleCodesOrEndpoints: 'GET https://www.googleapis.com/customsearch/v1?key=KEY&cx=CX&q=site:naukri.com+"Bharat+Forge"',
+    howToUseInApp: 'LIVE in each Company → Portal Coverage tab! Add your API Key + Search Engine ID (CX) to probe live indexed openings directly from the dashboard.',
+    priority: 'Recommended',
+  },
+  {
+    id: 'src-sheets',
+    name: 'Google Sheets API & CSV Sync',
+    organization: 'Google Workspace',
+    region: 'Global',
+    category: 'Google API & AI',
+    accessType: 'Free Open API',
+    url: 'https://developers.google.com/sheets/api',
+    relevanceToForging: 'Ideal collaborative database for storing company-wise job records, skill frequency matrices, and portal audits in separate tabs (one sheet per company).',
+    sampleCodesOrEndpoints: 'sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}/values/{CompanyName}!A1:Z100',
+    howToUseInApp: 'Use the built-in "Export CSV for Google Sheets" button in Top Bar or each Company → Data Store tab to drop clean structured rows straight into Sheets.',
+    priority: 'Recommended',
+  },
+  {
+    id: 'src-onet',
+    name: 'O*NET OnLine & Web Services API',
+    organization: 'U.S. Department of Labor',
+    region: 'Global / US Standard',
+    category: 'Global Taxonomy API',
+    accessType: 'Free Open API',
+    url: 'https://services.onetcenter.org/',
+    relevanceToForging: 'Gold-standard structured taxonomy covering forging machine setters, tool & die makers, metallurgists, CNC operators, industrial electricians, and "Hot Technologies".',
+    sampleCodesOrEndpoints: '51-4022.00 (Forging Machine Setters) · 51-4111.00 (Tool & Die) · 49-9041.00 (Maintenance)',
+    howToUseInApp: 'Pre-mapped into `src/data/skillTaxonomy.ts` — filter the Skills Matrix by `O*NET` to inspect linked codes across all 7 companies.',
+    priority: 'Recommended',
+  },
+  {
+    id: 'src-esco',
+    name: 'ESCO Skills & Occupations API',
+    organization: 'European Commission',
+    region: 'Global / EU Standard',
+    category: 'Global Taxonomy API',
+    accessType: 'Free Open API',
+    url: 'https://esco.ec.europa.eu/en/use-esco/use-esco-services-api',
+    relevanceToForging: 'Multilingual REST API returning ~13,890 standardized skills & competences including metallurgy (2146.1), lean manufacturing, CAE simulation, and EHS safety.',
+    sampleCodesOrEndpoints: 'GET https://ec.europa.eu/esco/api/search?text=forging&type=skill&language=en',
+    howToUseInApp: 'Pre-mapped into `src/data/skillTaxonomy.ts` — filter by `ESCO` to inspect linked codes.',
+    priority: 'Recommended',
+  },
+  {
+    id: 'src-asdc',
+    name: 'ASDC India & NSDC Qualification Packs',
+    organization: 'Automotive Skills Development Council',
+    region: 'India',
+    category: 'Indian Sector Standard',
+    accessType: 'Free Download / Open',
+    url: 'https://www.asdc.org.in/',
+    relevanceToForging: 'THE most locally relevant skill standard for Pune’s automotive forging belt (Bharat Forge, CIE, KTFL). Defines National Occupational Standards (NOS) for CNC, Heat Treatment, NDT, and APQP.',
+    sampleCodesOrEndpoints: 'ASC/Q3204 (Heat Treatment) · ASC/Q3503 (CNC) · ASC/Q6301 (NDT) · ASC/Q6302 (APQP/PPAP)',
+    howToUseInApp: 'Pre-mapped into `src/data/skillTaxonomy.ts` — filter by `ASDC India` to see Indian shop-floor NOS alignment.',
+    priority: 'Recommended',
+  },
+  {
+    id: 'src-cgssc',
+    name: 'Capital Goods & Strategic Mfg. SSC',
+    organization: 'CGSSC (India / Skill India)',
+    region: 'India',
+    category: 'Indian Sector Standard',
+    accessType: 'Free Download / Open',
+    url: 'https://cgsc.in/',
+    relevanceToForging: 'Covers heavy engineering, open-die forging presses, machining, welding/cladding, and maintenance trades relevant to WHF, Krishanveer Forge, and SSM Forge.',
+    sampleCodesOrEndpoints: 'CSC/Q-Series Qualification Packs (Fitter, Welder, Tool Room, Heavy Equipment)',
+    howToUseInApp: 'Use alongside ASDC India to classify non-automotive Oil & Gas, Power, and heavy fabrication skill requirements.',
+    priority: 'High',
+  },
+  {
+    id: 'src-lightcast',
+    name: 'Lightcast (Open Skills API)',
+    organization: 'Lightcast (formerly Emsi Burning Glass)',
+    region: 'Global',
+    category: 'Commercial / Labor Graph',
+    accessType: 'API Key (Free Tier)',
+    url: 'https://lightcast.io/open-skills',
+    relevanceToForging: 'Over 33,000+ modern normalized skills updated continuously from real-world job postings — bridges emerging terms like HPDC, EV drivetrain, and Industry 4.0 PLC/SCADA.',
+    sampleCodesOrEndpoints: 'GET https://emsiservices.com/skills/versions/latest/skills?q=metallurgy',
+    howToUseInApp: 'Ideal enrichment API for expanding this app’s canonical dictionary with live salary/demand growth metrics.',
+    priority: 'Optional',
+  },
+];
